@@ -14,6 +14,19 @@
 <!-- viewport-fit=cover : le site occupe tout l'écran des téléphones à encoche -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Matthieu Doolaeghe · Portfolio</title>
+<meta name="description" content="Portfolio de Matthieu Doolaeghe, développeur web et applicatif et graphiste : projets, créations, compétences et contact.">
+<!-- Aperçu au partage : remplace TON-SITE par l’adresse du site (URL complète obligatoire) -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Matthieu Doolaeghe · Portfolio">
+<meta property="og:description" content="Portfolio de Matthieu Doolaeghe, développeur web et applicatif et graphiste : projets, créations, compétences et contact.">
+<meta property="og:url" content="https://TON-SITE/">
+<meta property="og:image" content="https://TON-SITE/Assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="Assets/icon.png">
+<link rel="apple-touch-icon" href="Assets/icon.png">
 <!-- Polices Google (Barlow / Barlow Condensed) : preconnect = connexion anticipée, plus rapide -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -79,6 +92,29 @@
           <h3>Mon univers</h3>
           <div class="grid4"><div><span>⚽</span>Football</div><div><span>🎮</span>Jeux vidéo</div><div><span>🎨</span>Création graphique</div><div><span>💻</span>Développement</div><div><span>🎵</span>Musique</div><div><span>🎬</span>Cinéma &amp; séries</div></div>
         </div></div>
+        <div class="slide"><div class="in av">
+          <div class="av-top"><h3>Avis</h3>
+            <button type="button" class="av-sw" role="switch" aria-checked="true">Auto<i></i></button></div>
+          <div class="av-list">
+            <figure class="av-item on">
+              <figcaption><span class="av-ini" aria-hidden="true">DA</span>David Dava Agossa</figcaption>
+              <blockquote>« C'est Magnifique. Je te Remercie pour ton travail. »</blockquote>
+            </figure>
+            <figure class="av-item">
+              <figcaption><span class="av-ini" aria-hidden="true">DA</span>David Dava Agossa</figcaption>
+              <blockquote>« Merci, C'est magnifique ce que vous avez fait. »</blockquote>
+            </figure>
+            <figure class="av-item">
+              <figcaption><span class="av-ini" aria-hidden="true">DY</span>Demba Yatera</figcaption>
+              <blockquote>« Merci à toi frérot franchement tu m'as fais une très belle affiche. »</blockquote>
+            </figure>
+            <figure class="av-item">
+              <figcaption><span class="av-ini" aria-hidden="true">S9</span>Seinhor9</figcaption>
+              <blockquote>« Niquel, Top Merci »</blockquote>
+            </figure>
+          </div>
+          <div class="av-seg"><button type="button" aria-label="Avis 1 sur 4"><i></i></button><button type="button" aria-label="Avis 2 sur 4"><i></i></button><button type="button" aria-label="Avis 3 sur 4"><i></i></button><button type="button" aria-label="Avis 4 sur 4"><i></i></button></div>
+        </div></div>
       </div></div>
       <div class="dots"></div>
     </section>
@@ -122,14 +158,12 @@
       <div class="viewport"><div class="track">
         <div class="slide"><div class="in"><div class="fm">
           <div class="fm-h"><span>Saison</span><span>Club</span><span>Poste</span><span>Type</span></div>
-          <div class="fm-r" style="--c:#2fbf71"><i>2026<small>Jan–Fév</small></i><div class="fm-c"><em>AA<img src="Assets/animaland.webp" alt="" loading="lazy" onerror="this.remove()"></em><div><b>Animal'And</b><small>Association animalière</small></div></div><div class="fm-p"><u>DEV</u><span>Développeur apps</span></div><span class="fm-k">Stage</span></div>
+          <div class="fm-r" style="--c:#2fbf71"><i>2026<small>Jan–Fév</small></i><div class="fm-c"><em>AA<img src="Assets/mini/animaland.webp" alt="" loading="lazy" onerror="this.remove()"></em><div><b>Animal'And</b><small>Association animalière</small></div></div><div class="fm-p"><u>DEV</u><span>Développeur apps</span></div><span class="fm-k">Stage</span></div>
           <div class="fm-r" style="--c:#8a3ffc"><i>2025<small>Mai–Juin</small></i><div class="fm-c"><em>CP<img src="Assets/cadreperso.jpg" alt="" loading="lazy" onerror="this.remove()"></em><div><b>Cadre Perso</b><small>Cadres football personnalisés</small></div></div><div class="fm-p"><u>CM</u><span>Community manager</span></div><span class="fm-k">Stage</span></div>
           <div class="fm-r" style="--c:var(--magenta)"><i>2024<small>Été</small></i><div class="fm-c"><em>PT<img src="Assets/paristeam.jpg" alt="" loading="lazy" onerror="this.remove()"></em><div><b>Paris Team</b><small>Média PSG · +100K abonnés</small></div></div><div class="fm-p"><u>GFX</u><span>Graphiste football</span></div><span class="fm-k"></span></div>
         </div></div></div>
         <div class="slide"><div class="in xp-wrap">
-          <div class="ft">Statistiques de carrière</div>
           <div class="fm-s"><div><b>3</b><span>Expériences</span></div><div><b>2</b><span>Stages</span></div><div><b>2</b><span>Apps livrées</span></div><div><b>100K+</b><span>Abonnés média</span></div></div>
-          <ul class="fm-t"><li><u>APP</u>Applications</li><li><u>WEB</u>Sites web</li><li><u>SQL</u>Bases de données</li><li style="--c:var(--magenta)"><u>GFX</u>Graphisme</li></ul>
         </div></div>
       </div></div>
       <div class="dots"></div>
@@ -140,7 +174,7 @@
       <div class="tile-head"><h2>Curriculum Vitae</h2><button class="open" aria-label="Ouvrir CV et parcours">↗</button></div>
       <div class="viewport"><div class="track">
         <div class="slide"><div class="in cvk">
-          <div class="cvk-p"><img src="Assets/CV.png" alt="" loading="lazy" onerror="this.parentNode.textContent='MD'"></div>
+          <div class="cvk-p"><img decoding="async" src="Assets/mini/CV.webp" alt="" loading="lazy" onerror="this.parentNode.textContent='MD'"></div>
           <div class="cvk-b">
             <a class="dl" href="Assets/CV.png" download="CV-Matthieu-Doolaeghe.png"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Télécharger</a>
             <button type="button" class="pv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Aperçu</button>
@@ -162,7 +196,7 @@
           <div class="ctk-r">
             <a href="mailto:matthieudoolaeghe21@gmail.com" style="--c:var(--red)"><u>MAIL</u><div><b>Email</b><small>matthieudoolaeghe21@gmail.com</small></div><i>↗</i></a>
             <a href="https://www.linkedin.com/in/matthieu-doolaeghe-603171348" target="_blank" rel="noopener" style="--c:#1f7ae0"><u>IN</u><div><b>LinkedIn</b><small>matthieu-doolaeghe</small></div><i>↗</i></a>
-            <a href="https://x.com/Mattrijk" target="_blank" rel="noopener" style="--c:#5b6ca3"><u>X</u><div><b>X</b><small>@Mattrijk</small></div><i>↗</i></a>
+            <a href="https://www.instagram.com/mattrijkdesign/" target="_blank" rel="noopener" style="--c:#d6297a"><u>IG</u><div><b>Instagram</b><small>MattrijkDesign</small></div><i>↗</i></a>
             <a href="https://github.com/ItsMattrijk" target="_blank" rel="noopener" style="--c:#8a3ffc"><u>GIT</u><div><b>GitHub</b><small>ItsMattrijk</small></div><i>↗</i></a>
           </div>
         </div></div>
@@ -171,13 +205,13 @@
 
     <!-- TUILE · Projets graphisme (#graph) -> template #m-graph (bannière d'affiches en fond) -->
     <section class="tile t-graph" id="graph" data-title="Projets graphisme">
-      <div class="gb-bg" aria-hidden="true"><span><img src="Assets/Graphisme/ButeurAFFPSVFrance2026.webp" alt="" loading="lazy"></span><span><img src="Assets/Graphisme/CALLUPSPSVFrance2026.webp" alt="" loading="lazy"></span><span><img src="Assets/Graphisme/ClassementPSGStats2026.webp" alt="" loading="lazy"></span><span><img src="Assets/Graphisme/douexneymar2025.webp" alt="" loading="lazy"></span><span><img src="Assets/Graphisme/REALPSV2026.webp" alt="" loading="lazy"></span><span><img src="Assets/Graphisme/RBLPSV2026.webp" alt="" loading="lazy"></span><span><img src="Assets/Graphisme/TWENTEPSV2026.webp" alt="" loading="lazy"></span><span><img src="Assets/Graphisme/PSVHEE2026.webp" alt="" loading="lazy"></span></div>
+      <div class="gb-bg" aria-hidden="true"><span><img decoding="async" src="Assets/mini/ButeurAFFPSVFrance2026.webp" alt="" loading="lazy"></span><span><img decoding="async" src="Assets/mini/CALLUPSPSVFrance2026.webp" alt="" loading="lazy"></span><span><img decoding="async" src="Assets/mini/ClassementPSGStats2026.webp" alt="" loading="lazy"></span><span><img decoding="async" src="Assets/mini/douexneymar2025.webp" alt="" loading="lazy"></span><span><img decoding="async" src="Assets/mini/REALPSV2026.webp" alt="" loading="lazy"></span><span><img decoding="async" src="Assets/mini/RBLPSV2026.webp" alt="" loading="lazy"></span><span><img decoding="async" src="Assets/mini/TWENTEPSV2026.webp" alt="" loading="lazy"></span><span><img decoding="async" src="Assets/mini/PSVHEE2026.webp" alt="" loading="lazy"></span></div>
       <div class="gb-shade"></div>
       <button type="button" class="gb-hit" aria-label="Ouvrir Projets graphisme"></button>
       <div class="gb-in">
         <div class="gb-k">Portfolio graphisme</div>
         <h3>Projets <em>graphiques</em></h3>
-        <div class="gb-m"><span>13 créations</span><span>Affiches</span><span>Miniatures</span><span>Photoshop</span></div>
+        <div class="gb-m"><span>30 créations</span><span>Affiches</span><span>Miniatures</span><span>Photoshop</span></div>
       </div>
       <button class="open" aria-label="Ouvrir Projets graphisme">↗</button>
     </section>
@@ -232,12 +266,13 @@
         <li><a class="msg" href="mailto:matthieudoolaeghe21@gmail.com"><span class="tag">Email</span><span class="msg-t"><b>matthieudoolaeghe21@gmail.com</b><small>Pour un projet, une mission ou une question</small></span><span class="go" aria-hidden="true">↗</span></a><button type="button" class="cp-btn" data-copy="matthieudoolaeghe21@gmail.com" aria-label="Copier l’adresse email">Copier</button></li>
         <li><a class="msg" href="https://www.linkedin.com/in/matthieu-doolaeghe-603171348" target="_blank" rel="noopener"><span class="tag pro">Pro</span><span class="msg-t"><b>Matthieu Doolaeghe</b><small>LinkedIn · parcours et mise en relation</small></span><span class="go" aria-hidden="true">↗</span></a></li>
         <li><a class="msg" href="https://x.com/Mattrijk" target="_blank" rel="noopener"><span class="tag soc">X</span><span class="msg-t"><b>@Mattrijk</b><small>Suivre mes projets</small></span><span class="go" aria-hidden="true">↗</span></a></li>
+        <li><a class="msg" href="https://www.instagram.com/mattrijkdesign/" target="_blank" rel="noopener"><span class="tag ig">Insta</span><span class="msg-t"><b>MattrijkDesign</b><small>Instagram · mes créations graphiques</small></span><span class="go" aria-hidden="true">↗</span></a></li>
         <li><a class="msg" href="https://github.com/ItsMattrijk" target="_blank" rel="noopener"><span class="tag code">Code</span><span class="msg-t"><b>ItsMattrijk</b><small>GitHub · le code de mes projets</small></span><span class="go" aria-hidden="true">↗</span></a></li>
       </ul>
     </section>
     <section class="ctp-form">
       <h4>Écrire un message</h4>
-      <form id="ct-form" novalidate>
+      <form id="ct-form" novalidate><input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
         <div class="fld-row">
           <div class="fld"><label for="ct-nom">Nom</label><input id="ct-nom" name="nom" type="text" autocomplete="name" required></div>
           <div class="fld"><label for="ct-mail">Ton email</label><input id="ct-mail" name="mail" type="email" autocomplete="email" required></div>
@@ -245,7 +280,7 @@
         <div class="fld"><label for="ct-sujet">Sujet</label>
           <select id="ct-sujet" name="sujet"><option>Projet web</option><option>Application</option><option>Graphisme</option><option>Collaboration</option><option>Autre</option></select></div>
         <div class="fld"><label for="ct-msg">Message</label><textarea id="ct-msg" name="msg" required></textarea></div>
-        <div class="send"><button type="submit">Envoyer</button><small id="ct-note" role="status">Le message s’ouvre dans ton application de messagerie, prêt à être envoyé.</small></div>
+        <div class="send"><button type="submit">Envoyer</button><small id="ct-note" role="status">Ton message m’est envoyé directement depuis le site.</small></div>
       </form>
     </section>
   </div>
@@ -283,7 +318,7 @@
         </div>
         <div class="dk-view" id="dk-view"></div>
         <div class="dk-doc" id="dk-doc" hidden></div>
-        <div class="dk-hint" id="dk-hint">Double-clique sur un dossier ou un fichier pour l’ouvrir</div>
+        <div class="dk-hint" id="dk-hint">Clique sur un dossier ou un fichier pour l’ouvrir</div>
       </div>
     </section>
   </div>
@@ -638,7 +673,7 @@
         <button type="button" data-z="-" aria-label="Dézoomer">−</button><button type="button" data-z="+" aria-label="Zoomer">+</button><button type="button" data-z="0">Ajuster</button>
         <a class="sp" href="Assets/CV.png" target="_blank" rel="noopener">Ouvrir dans un onglet</a><a href="Assets/CV.png" download="CV-Matthieu-Doolaeghe.png">Télécharger</a>
       </div>
-      <div class="cv-doc"><img id="cv-img" src="Assets/CV.png" alt="CV de Matthieu Doolaeghe"><p class="cv-miss" hidden>Le fichier Assets/CV.png est introuvable. Vérifie son nom et son dossier.</p></div>
+      <div class="cv-doc"><img id="cv-img" decoding="async" src="Assets/mini/CV-apercu.webp" alt="CV de Matthieu Doolaeghe"><p class="cv-miss" hidden>Le fichier Assets/CV.png est introuvable. Vérifie son nom et son dossier.</p></div>
     </section>
   </div>
 </template>

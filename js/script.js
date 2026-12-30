@@ -120,8 +120,13 @@ var CVPLUS=['Laravel','Node.js','Angular','SQL / PostgreSQL','API REST','Docker'
 // Soft skills affichées dans le CV
 var CVSOFT=['Autonomie','Curiosité','Créativité','Résolution de problèmes','Adaptabilité','Investissement'];
 
+// Formulaire de contact : identifiant Formspree (la fin de https://formspree.io/f/xxxxxxxx)
+var FORMSPREE_ID='xgayqewv';
+
 // Dossier des images du graphisme
 var GP='Assets/Graphisme/';
+// Miniatures (600px de large) : à créer aussi pour chaque nouvelle création, avec le même nom
+var GM='Assets/mini/';
 // LISTE DES CRÉATIONS GRAPHIQUES : f = fichier · t = titre · s = sous-titre
 // c = catégorie (affiche / miniature) · r = ratio de l'image · fan:1 = fan art
 var GW=[
@@ -133,14 +138,31 @@ var GW=[
 {f:'RBLPSV2026.webp',t:'RB Leipzig – PSV',s:'Univers PSV · 2026',c:'affiche',r:'4/5'},
 {f:'TWENTEPSV2026.webp',t:'Twente – PSV',s:'Univers PSV · 2026',c:'affiche',r:'4/5'},
 {f:'PSVHEE2026.webp',t:'PSV – Heerenveen',s:'Univers PSV · 2026',c:'affiche',r:'4/5'},
+{f:'PSVATLETICO2026.webp',t:'PSV – Atletico Madrid',s:'Univers PSV · 2026',c:'affiche',r:'4/5'},
+{f:'VerstappenSingapour.webp',t:'Max Verstappen - Singapour 2026',s:'F1 Poster · 2026',c:'affiche',r:'4/5'},
 {f:'affichesdebut2024.webp',t:'Affiches de But',s:'2024',c:'affiche',r:'16/9'},
 {f:'femimarsminiature2024.webp',t:'Miniature Femi',s:'Mars 2024',c:'miniature',fan:1,r:'16/9'},
 {f:'squeezieminiature2024.webp',t:'Miniature Squeezie',s:'2024',c:'miniature',fan:1,r:'16/9'},
 {f:'seinhor9miniature2021.webp',t:'Miniature Seinhor9',s:'2021',c:'miniature',r:'16/9'},
-{f:'maisongriseminiature2021.webp',t:'Maison Grise',s:'2021',c:'miniature',fan:1,r:'16/9'}
+{f:'maisongriseminiature2021.webp',t:'Maison Grise',s:'2021',c:'miniature',fan:1,r:'16/9'},
+{f:'City-PSGSakina2026.webp',t:'City – PSG · Sakina',s:'PSG · 2026',c:'affiche',r:'4/5'},
+{f:'LOSCRCL2026.webp',t:'LOSC – RC Lens',s:'Derby du Nord · 2026',c:'affiche',r:'4/5'},
+{f:'PSGSTATSPASSED.webp',t:'Les meilleurs passeurs',s:'PSG · Stats',c:'affiche',r:'4/5'},
+{f:'NECPSV2026.webp',t:'NEC – PSV',s:'Univers PSV · 2026',c:'affiche',r:'4/5'},
+{f:'PSVAZ2026.webp',t:'PSV – AZ Alkmaar',s:'Univers PSV · 2026',c:'affiche',r:'4/5'},
+{f:'MaxDutchGP.webp',t:'Max Verstappen - Dutch GP',s:'F1 Poster · 2026',c:'affiche',r:'4/5'},
+{f:'FCB-ChateaurouxSEKOUTRAORE.webp',t:'Bourges – Châteauroux',s:'Sekou Traore',c:'affiche',r:'4/5'},
+{f:'FCB-FCLDAVIDAGOSSA.webp',t:'Bourges – Limonest',s:'Dava David Agossa · 2026',c:'affiche',r:'4/5'},
+{f:'Fleury Vs ConcarneauDEMBAYATERA.webp',t:'Fleury – Concarneau',s:'Demba Yatera',c:'affiche',r:'9/16'},
+{f:'CocaPub2026.webp',t:'Publicité Coca-Cola',s:'Marketing · 2026',c:'affiche',r:'4/5'},
+{f:'PosterNIKETNPSG2026.webp',t:'Nike TN × PSG',s:'Marketing · 2026',c:'affiche',r:'4/5'},
+{f:'Pepsi_x_BBTF.webp',t:'Pepsi × Retour vers le futur',s:'Marketing',c:'affiche',r:'4/5'},
+{f:'GiornoHeader.webp',t:'Bannière Giorno',s:'Manga',c:'visuel',fan:1,r:'3/1'},
+{f:'Dino4k2.webp',t:'Dino 4K',s:'Autres',c:'visuel',r:'1/1'},
+{f:'SPONGEBOBHOUSE.webp',t:'La maison de Bob l’éponge',s:'Autres',c:'visuel',fan:1,r:'4/5'}
 ];
 // Libellés des catégories (visionneuse)
-var GCATL={affiche:'Affiche',miniature:'Miniature'};
+var GCATL={affiche:'Affiche',miniature:'Miniature',visuel:'Visuel'};
 
 // ===========================================================================
 // 02 · UTILITAIRES
@@ -191,7 +213,12 @@ window.addEventListener('resize',function(){if(modal.classList.contains('open-m'
 
 // Ouvre la modale d'une tuile : copie le <template id="m-<id de la tuile>"> de Index.html
 // dans la modale, puis lance l'init de la page correspondante (initProjects, initComp...).
-function openM(tile){
+function openM(tile,fromHistory){
+  // Chaque page a son adresse (#contact, #graph...) : « Retour » la ferme au lieu de quitter le site
+  if(!fromHistory){
+    if(modal.classList.contains('open-m'))history.replaceState(history.state,'','#'+tile.id);
+    else history.pushState({m:1},'','#'+tile.id);
+  }
   last=document.activeElement;
   setHH();
   var title=tile.dataset.title,body=document.getElementById('m-body'),tpl=document.getElementById('m-'+tile.id);
@@ -207,7 +234,13 @@ function openM(tile){
   lastTile=tile;navActive(tile.id);
 }
 // Ferme la modale, rend le scroll et redonne le focus à l'élément qui l'avait ouverte
-function closeM(){modal.classList.remove('open-m');document.body.style.overflow='';if(last)last.focus();navActive('top')}
+// Fermeture demandée sur le site (✕, Échap, logo) : on recule dans l'historique, popstate fera le reste
+function closeM(){
+  if(history.state&&history.state.m){history.back();return}
+  history.replaceState(null,'',location.pathname+location.search);hideM();
+}
+// Ferme réellement la modale
+function hideM(){modal.classList.remove('open-m');document.body.style.overflow='';if(last)last.focus();navActive('top')}
 
 // ===========================================================================
 // 05 · TUILES DE L'ACCUEIL
@@ -569,21 +602,28 @@ function initContact(root){
       if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(v).then(ok,fb)}else fb();
     });
   });
-  // Formulaire : validation simple, puis ouverture du client mail avec le message pré-rempli
-  var f=root.querySelector('#ct-form'),note=root.querySelector('#ct-note');
+  // Formulaire : validation simple, puis envoi direct via Formspree
+  var f=root.querySelector('#ct-form'),note=root.querySelector('#ct-note'),send=f.querySelector('[type="submit"]');
+  function say(txt,err){note.textContent=txt;note.style.color=err?'#ff8a84':''}
   f.addEventListener('submit',function(e){
     e.preventDefault();
-    var nom=f.nom.value.trim(),mail=f.mail.value.trim(),msg=f.msg.value.trim();
-    if(!nom||!/^\S+@\S+\.\S+$/.test(mail)||!msg){
-      note.textContent='Renseigne ton nom, un email valide et ton message avant d’envoyer.';
-      note.style.color='#ff8a84';
-      (!nom?f.nom:!/^\S+@\S+\.\S+$/.test(mail)?f.mail:f.msg).focus();
+    var nom=f.nom.value.trim(),mail=f.mail.value.trim(),msg=f.msg.value.trim(),okMail=/^\S+@\S+\.\S+$/.test(mail);
+    if(!nom||!okMail||!msg){
+      say('Renseigne ton nom, un email valide et ton message avant d’envoyer.',true);
+      (!nom?f.nom:!okMail?f.mail:f.msg).focus();
       return;
     }
-    note.style.color='';
-    var body=msg+'\n\n— '+nom+' ('+mail+')';
-    location.href='mailto:matthieudoolaeghe21@gmail.com?subject='+encodeURIComponent('[Portfolio] '+f.sujet.value)+'&body='+encodeURIComponent(body);
-    note.textContent='Ton application de messagerie s’ouvre. Si rien ne se passe, écris-moi directement à l’adresse ci-contre.';
+    send.disabled=true;say('Envoi en cours…');
+    fetch('https://formspree.io/f/'+FORMSPREE_ID,{
+      method:'POST',
+      headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body:JSON.stringify({nom:nom,email:mail,sujet:f.sujet.value,message:msg,_subject:'[Portfolio] '+f.sujet.value,_gotcha:f._gotcha.value})
+    }).then(function(r){
+      if(!r.ok)throw new Error(r.status);
+      f.reset();say('Message envoyé, merci ! Je te réponds par email.');
+    }).catch(function(){
+      say('L’envoi a échoué. Réessaie ou écris-moi directement à matthieudoolaeghe21@gmail.com.',true);
+    }).then(function(){send.disabled=false});
   });
 }
 
@@ -613,15 +653,30 @@ function lbOpen(list,pos,src){
   var ul=document.getElementById('lb-l');ul.innerHTML='';
   list.forEach(function(gi,k){
     var w=lbSrc[gi],li=document.createElement('li'),b=document.createElement('button'),im=document.createElement('img'),sp=document.createElement('span');
-    b.type='button';im.src=(w.p||GP)+w.f;im.alt='';im.loading='lazy';sp.textContent=w.t;
+    b.type='button';im.src=(lbSrc===GW?GM:w.p||GP)+w.f;im.alt='';im.loading='lazy';sp.textContent=w.t;
     b.appendChild(im);b.appendChild(sp);b.addEventListener('click',function(){lbShow(k)});
     li.appendChild(b);ul.appendChild(li);
   });
+  if(!lb.classList.contains('on'))history.pushState({m:1,lb:1},'');
   lb.classList.add('on');lbShow(pos);
   lb.querySelector('.lb-x').focus();
 }
 // Ferme la visionneuse et redonne le focus
-function lbClose(){lb.classList.remove('on');if(lbLast&&lbLast.focus)lbLast.focus()}
+function lbClose(){if(history.state&&history.state.lb)history.back();else lbHide()}
+function lbHide(){lb.classList.remove('on');if(lbLast&&lbLast.focus)lbLast.focus()}
+// Mobile : glisser le doigt sur l'image pour passer à la création suivante / précédente
+(function(){
+  var stage=lb.querySelector('.lb-stage'),x0=null,y0=0;
+  stage.addEventListener('touchstart',function(e){
+    x0=e.touches.length===1?e.touches[0].clientX:null; // 2 doigts = zoom, on ignore
+    if(x0!==null)y0=e.touches[0].clientY;
+  },{passive:true});
+  stage.addEventListener('touchend',function(e){
+    if(x0===null)return;
+    var dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;
+    if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy))lbShow(lbPos+(dx<0?1:-1));
+  },{passive:true});
+})();
 // Boutons fermer / précédent / suivant, et clic sur le fond pour fermer
 lb.querySelector('.lb-x').addEventListener('click',lbClose);
 lb.querySelector('.prev').addEventListener('click',function(){lbShow(lbPos-1)});
@@ -640,10 +695,15 @@ window.addEventListener('keydown',function(e){
 // Pour déplacer une création, change simplement son indice (position dans GW) d'un dossier à l'autre.
 var GTREE={n:'Bureau',doc:'Mon histoire.txt',k:[
   {n:'Design sport',k:[
-    {n:'PSV France',i:[0,1,4,5,6,7]},               // Classement des buteurs, International call-ups
-    {n:'Designs uniques',i:[2,3,8]}         // Cibles avec un seul design : PSG Stats, Doué × Neymar, Affiches de début
+    {n:'PSV Univers',i:[0,1,4,5,6,7,8,18,19]},
+    {n:'F1 Poster',i:[9,20]},
+    {n:'Joueurs Amateurs',i:[21,22,23]},
+    {n:'Créations uniques',i:[2,3,10,15,16,17]}
   ]},
-  {n:'Miniature',i:[9,10,11,12]}            // Femi, Squeezie, Seinhor9, Maison Grise
+  {n:'Marketing',i:[24,25,26]},
+  {n:'Manga',i:[27]},
+  {n:'Miniature',i:[11,12,13,14]},
+  {n:'Autres',i:[28,29]}
 ]};
 var dkStory=null; // ouvre le fichier « Mon histoire » (utilisé par le menu du header)
 function dkCount(f){return (f.i?f.i.length:0)+(f.k?f.k.reduce(function(s,x){return s+dkCount(x)},0):0)}
@@ -677,9 +737,7 @@ function initGraph(root){
     b.appendChild(ic);b.appendChild(nm);
     if(sub){var s=document.createElement('small');s.className='dk-sb';s.textContent=sub;b.appendChild(s)}
     function sel(){[].forEach.call(view.children,function(x){x.setAttribute('aria-selected',x===b)})}
-    b.addEventListener('click',function(){sel();if(touch)open()});       // souris : sélection ; tactile : ouvre
-    b.addEventListener('dblclick',open);                                  // double-clic : ouvre
-    b.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();open()}});
+    b.addEventListener('click',function(e){if(e.detail>1)return;sel();open()}); // un clic (ou Entrée) ouvre
     return b;
   }
   function go(node){path.push(node);render()}
@@ -713,7 +771,7 @@ function initGraph(root){
     });
     idx.forEach(function(gi,k){
       var w=GW[gi];n++;
-      view.appendChild(item('img',w.t,w.s,{src:GP+w.f,wide:w.r==='16/9'},function(){lbOpen(idx,k,GW)}));
+      view.appendChild(item('img',w.t,w.s,{src:GM+w.f,wide:w.r==='16/9'||w.r==='3/1'},function(){lbOpen(idx,k,GW)}));
     });
     if(node.doc){n++;view.appendChild(item('doc',node.doc,'Parcours',null,function(){go(STORY)}))}
     cnt.textContent=n+(n>1?' éléments':' élément');
@@ -826,7 +884,7 @@ document.querySelectorAll('.open,.gb-hit').forEach(function(b){
 });
 // Fermeture de la modale : bouton ✕, clic sur le logo, touche Échap
 modal.querySelector('.close').addEventListener('click',closeM);
-document.querySelectorAll('.brand').forEach(function(a){a.addEventListener('click',function(){if(modal.classList.contains('open-m'))closeM()})});
+document.querySelectorAll('.brand').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();if(modal.classList.contains('open-m'))closeM();else window.scrollTo(0,0)})});
 // Header : chaque bouton ouvre la page de sa tuile
 document.querySelectorAll('.nav a').forEach(function(a){
   a.addEventListener('click',function(e){
@@ -956,4 +1014,61 @@ function navActive(id){
   if(f)f.addEventListener('click',function(){if(lastTile&&!modal.classList.contains('open-m'))openM(lastTile)});
   if(c)c.addEventListener('click',function(){var t=document.getElementById('contact');if(t)openM(t)});
   navActive('top');
+})();
+
+// Tuile Profil : les avis s'enchaînent toutes les 6 s (tant que la page est visible et le switch activé)
+(function(){
+  var box=document.querySelector('.av');
+  if(!box)return;
+  var items=box.querySelectorAll('.av-item'),segs=box.querySelectorAll('.av-seg button'),sw=box.querySelector('.av-sw');
+  var n=0,timer=null,visible=false;
+  // Animations désactivées (paramètres ou système) : défilement coupé au départ
+  if(document.documentElement.classList.contains('nm'))sw.setAttribute('aria-checked','false');
+  function restart(){
+    clearTimeout(timer);
+    segs.forEach(function(s){s.firstChild.classList.remove('run')});
+    if(!visible||sw.getAttribute('aria-checked')!=='true')return;
+    var bar=segs[n].firstChild;
+    void bar.offsetWidth; // relance la barre de progression
+    bar.classList.add('run');
+    timer=setTimeout(function(){show(n+1)},6000);
+  }
+  function show(k){
+    n=k%items.length;
+    items.forEach(function(it,x){it.classList.toggle('on',x===n)});
+    segs.forEach(function(s,x){s.setAttribute('aria-current',x===n)});
+    restart();
+  }
+  sw.addEventListener('click',function(){
+    sw.setAttribute('aria-checked',sw.getAttribute('aria-checked')!=='true');
+    restart();
+  });
+  segs.forEach(function(s,k){s.addEventListener('click',function(){show(k)})});
+  show(0);
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(e){visible=e[0].intersectionRatio>.6;restart()},{threshold:[0,.6,1]}).observe(box);
+  }else{visible=true;restart()}
+})();
+
+// ===========================================================================
+// 28 · HISTORIQUE : bouton Retour et liens directs (placé tout à la fin)
+// ===========================================================================
+// La tuile correspondant à l'adresse (#contact -> tuile « contact »), sinon null
+function hashTile(){
+  var t=location.hash&&document.getElementById(location.hash.slice(1));
+  return t&&t.classList.contains('tile')&&!t.classList.contains('t-foot')?t:null;
+}
+// Retour / Avancer : on remet le site dans l'état de l'adresse
+window.addEventListener('popstate',function(e){
+  if(lb.classList.contains('on')&&!(e.state&&e.state.lb))lbHide();
+  var t=hashTile(),isOpen=modal.classList.contains('open-m');
+  if(!t){if(isOpen)hideM()}
+  else if(!isOpen||lastTile!==t)openM(t,true);
+});
+// Arrivée par un lien direct : ouvre la page, avec l'accueil juste derrière dans l'historique
+(function(){
+  var t=hashTile();
+  if(!t)return;
+  history.replaceState(null,'',location.pathname+location.search);
+  openM(t);
 })();
