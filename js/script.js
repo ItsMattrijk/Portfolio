@@ -182,9 +182,9 @@ function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null
   // Met à jour la date et l'heure affichées dans le header
   function tick(){
     var n=new Date();
-    d.textContent=n.toLocaleDateString('fr-FR',{day:'2-digit',month:'2-digit',year:'numeric'});
-    var j=n.toLocaleDateString('fr-FR',{weekday:'short'}).replace('.','');
-    t.innerHTML=j.charAt(0).toUpperCase()+j.slice(1)+' <span>'+n.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})+'</span>';
+    d.textContent=n.toLocaleDateString(document.documentElement.lang,{day:'2-digit',month:'2-digit',year:'numeric'});
+    var j=n.toLocaleDateString(document.documentElement.lang,{weekday:'short'}).replace('.','');
+    t.innerHTML=j.charAt(0).toUpperCase()+j.slice(1)+' <span>'+n.toLocaleTimeString(document.documentElement.lang,{hour:'2-digit',minute:'2-digit'})+'</span>';
   }
   // Premier affichage immédiat, puis rafraîchissement toutes les 30 secondes
   tick();setInterval(tick,30000);
